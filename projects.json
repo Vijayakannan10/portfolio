@@ -1,0 +1,567 @@
+{
+  "_readme": "The one source file. Edit this, then run: node tools/build.mjs . Project order = rank (best first). Public file: never add phone, email, address or keys.",
+  "person": {
+    "name": "Vijayakannan S",
+    "headline": "Full-Stack & AI App Developer",
+    "location": "Madurai, Tamil Nadu",
+    "lookingFor": "Internships and full-time roles in AI, full-stack and app development",
+    "languages": [
+      "Tamil",
+      "English"
+    ]
+  },
+  "links": {
+    "portfolio": "https://vijayakannan10.github.io/portfolio/",
+    "github": "https://github.com/Vijayakannan10",
+    "linkedin": "https://www.linkedin.com/in/vijayakannan10",
+    "resume": "https://vijayakannan10.github.io/portfolio/resume.pdf"
+  },
+  "education": {
+    "degree": "B.Tech Artificial Intelligence & Machine Learning",
+    "college": "Kalasalingam Academy of Research and Education",
+    "short": "KARE",
+    "years": "2023-27",
+    "cgpa": "8.1"
+  },
+  "show": {
+    "resumeFull": 4,
+    "resumeOther": 3,
+    "linkedinFeatured": 3
+  },
+  "projects": [
+    {
+      "id": "coldcatch",
+      "name": "ColdCatch",
+      "siteName": "KARE ColdCare",
+      "icon": "🐟",
+      "repo": "https://github.com/Vijayakannan10/coldcatch",
+      "demo": "https://coldcatch.onrender.com",
+      "short": "Fish cold-room monitor: live readings, voice and Telegram alerts, and an AI freshness check from a fish-eye photo",
+      "resume": {
+        "title": "ColdCatch: Fish Cold Room Monitoring System",
+        "bullets": [
+          "Developed a live temperature and humidity dashboard for 3 cold rooms (simulated sensors for now), in Tamil and English.",
+          "Trained a PyTorch freshness model on 4,390 images of 8 fish species (82% validation accuracy) and served it with ONNX.",
+          "Added pop-up, voice and Telegram alerts when readings go out of range. Live demo on Render."
+        ]
+      },
+      "about": "Live temperature and humidity monitoring for fish cold rooms, with pop-up, voice and Telegram alerts. An AI check classifies a fish-eye photo as fresh, moderately fresh or likely spoiled. Tamil and English interface, PDF/QR/CSV reports, backup and restore.",
+      "tech": [
+        "FastAPI",
+        "PostgreSQL",
+        "WebSocket",
+        "Flutter",
+        "PyTorch",
+        "ONNX",
+        "Docker"
+      ],
+      "filters": [
+        "ai",
+        "web",
+        "mobile"
+      ],
+      "links": [
+        {
+          "label": "Live demo",
+          "url": "https://coldcatch.onrender.com",
+          "main": true
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/Vijayakannan10/coldcatch"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Fish in cold rooms spoil when the temperature drifts and nobody notices in time.",
+        "built": "Live temperature and humidity monitoring (a reading every 5 seconds across 3 rooms) with pop-up, voice and Telegram alerts. An AI check rates a fish-eye photo as fresh, moderately fresh or likely spoiled. Reports export to PDF, QR and CSV, with backup and restore and a Tamil and English interface.",
+        "result": "82% validation accuracy on 4,390 images of 8 fish species. Sensors are simulated for now, and real ESP32 sensors are the next step."
+      },
+      "chat": {
+        "keywords": [
+          "coldcare",
+          "coldcatch",
+          "fish",
+          "cold",
+          "freshness"
+        ],
+        "answer": "KARE ColdCare monitors fish cold rooms live (temperature and humidity every 5 seconds across 3 rooms) with pop-up, voice and Telegram alerts. An EfficientNet-B0 model trained on 4,390 images of 8 fish species rates fish eye photos as fresh, moderately fresh or likely spoiled, at 82% validation accuracy. Sensors are simulated for now, and real ESP32 sensors are the next step. Live demo: coldcatch.onrender.com"
+      }
+    },
+    {
+      "id": "nyabagam",
+      "name": "Nyabagam AI Voice Agent",
+      "icon": "📞",
+      "short": "Reminder app that phones you, talks in Tamil, understands your spoken reply and calls back",
+      "resume": {
+        "title": "Nyabagam: Tamil AI Voice Reminder Agent",
+        "bullets": [
+          "Developed a reminder app that phones the user at the set time and talks in Tamil, with snooze by voice.",
+          "Sent the caller's voice recording to Gemini to understand Tamil replies, as normal speech-to-text often misheard Tamil.",
+          "Deployed on Render with Neon PostgreSQL and a cron job. Runs 24/7 and I use it every day."
+        ]
+      },
+      "about": "A reminder app that phones you and talks in Tamil. At the set time it calls, says the reminder and listens to your reply. Say \"பத்து நிமிஷம் கழிச்சு\" or \"call me at 12:30\" and it understands and calls back then. It also does daily repeats, an exam countdown that calls every morning and evening until exam day, a morning briefing call, and an AI quick-add that turns \"naalai 7 mani ML exam\" into a reminder. A \"Black Shadow\" agent sends friends a time-locked link (birthday wishes at midnight) where it speaks for me and saves their replies.",
+      "tech": [
+        "Python",
+        "Flask",
+        "Vonage Voice API",
+        "Gemini (speech + TTS)",
+        "PostgreSQL (Neon)",
+        "Render",
+        "Cron"
+      ],
+      "filters": [
+        "ai",
+        "web"
+      ],
+      "links": [],
+      "caseStudy": {
+        "problem": "Phone notifications are easy to swipe away, and normal reminder apps can't talk back or understand Tamil.",
+        "built": "A Flask app on Render with a Neon Postgres database and a cron job that checks reminders every minute. At the set time it places a Vonage voice call, speaks in Tamil, records the reply and sends the audio to Gemini, which understands it and decides the next step: done, snooze for N minutes, or call back at a clock time. Vonage's own Tamil speech-to-text misheard often (\"பத்து நிமிஷம்\" came back as \"பக்தி\"), so I passed the raw recording to Gemini instead, which fixed it. Added daily repeats, exam countdown calls, a morning briefing, AI quick-add, and the Black Shadow link agent for friends.",
+        "result": "Live 24/7 and in daily personal use, tested end to end on a real phone. Calls run on a Vonage trial for now, so they reach my own number. Calling other numbers only needs a paid account."
+      },
+      "chat": {
+        "keywords": [
+          "nyabagam",
+          "voice",
+          "call",
+          "reminder",
+          "agent",
+          "black shadow",
+          "vonage",
+          "gemini"
+        ],
+        "answer": "Nyabagam AI Voice Agent phones you at reminder time and talks in Tamil. It records your reply and Gemini understands it, so you can say things like 'call me after 10 minutes' or 'at 12:30' and it calls back then. It has daily repeats, exam countdown calls every morning and evening, a morning briefing call, AI quick-add from plain text, and a 'Black Shadow' agent that sends friends a time-locked link and saves their replies. Built with Flask, Vonage Voice API, Gemini, Neon Postgres and Render, running 24/7."
+      }
+    },
+    {
+      "id": "docuchat",
+      "name": "DocuChat",
+      "icon": "📄",
+      "repo": "https://github.com/Vijayakannan10/DocuChat",
+      "demo": "https://vijayakannan10.github.io/docuchat-site/app/",
+      "short": "Ask your PDFs a question and get the exact line and page number, even offline",
+      "resume": {
+        "title": "DocuChat: Ask Questions to Your PDFs",
+        "bullets": [
+          "Developed an Android and web app that answers questions from PDFs and page photos with the exact line and page number.",
+          "Added camera page scan (ML Kit OCR), offline use, Google sign-in and an optional Gemini mode for harder questions."
+        ]
+      },
+      "about": "Ask your PDFs and page photos a question and get the exact line with its page number. Works offline, scans pages with the camera, and has an optional smart mode for harder questions. Recent files, dark mode and Google sign-in are built in. Files stay on the phone. Available as an Android app and a web app.",
+      "tech": [
+        "Flutter",
+        "ML Kit OCR",
+        "Firebase Auth",
+        "Gemini (optional)",
+        "JavaScript"
+      ],
+      "filters": [
+        "ai",
+        "mobile"
+      ],
+      "links": [
+        {
+          "label": "Open web app",
+          "url": "https://vijayakannan10.github.io/docuchat-site/app/",
+          "main": true
+        },
+        {
+          "label": "Android APK",
+          "url": "https://github.com/Vijayakannan10/docuchat-site/releases/latest/download/app-release.apk"
+        },
+        {
+          "label": "Website",
+          "url": "https://vijayakannan10.github.io/docuchat-site"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/Vijayakannan10/docuchat-site"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Finding one mark, date or phone number inside a long PDF or a photo of a page is slow.",
+        "built": "An app where you ask a question and get the exact line with its page number. It works offline, scans pages with the camera, has an optional smart mode for harder questions, keeps recent files, supports dark mode and uses Google sign-in.",
+        "result": "Released as an Android app and a web app, with its own website."
+      },
+      "chat": {
+        "keywords": [
+          "docuchat",
+          "pdf",
+          "chat app"
+        ],
+        "answer": "DocuChat lets you ask your PDFs and page photos questions and returns the exact line with its page number. It works offline, scans pages with the camera, has an optional smart mode using a Gemini key, keeps recent files and supports dark mode. It is available as an Android app and a web app at vijayakannan10.github.io/docuchat-site."
+      }
+    },
+    {
+      "id": "kare-attendance",
+      "name": "KARE Attendance",
+      "icon": "🧑‍🎓",
+      "repo": "https://github.com/Vijayakannan10/kare-attendance",
+      "short": "Face-recognition attendance from class photos or a video, with a shortage list and Excel reports",
+      "resume": {
+        "title": "KARE Attendance: Face Recognition Attendance System",
+        "bullets": [
+          "Developed an app that marks attendance from up to 8 class photos or a video: present, absent or \"check\" if not sure.",
+          "Added photo checks at registration (size, light, blur, head angle) and flagged look-alike and duplicate faces.",
+          "Implemented PDF / Excel / CSV class import, OD / leave / late, below-75% shortage list and JWT staff logins."
+        ]
+      },
+      "about": "Face-recognition attendance for college classes. The teacher takes up to 8 class photos or a short video, and the app marks each student present, absent or \"check\" when it isn't sure, with names drawn on every face. Registration photos are checked for size, light, blur and head angle, and look-alike or duplicate faces are flagged. Class lists import from PDF, Excel or CSV. Periods support present, absent, OD, leave and late, with subject-wise percentages, a below-75% shortage list and Excel reports. Staff logins, head-of-department access control, an accuracy tracker and automatic backups are built in.",
+      "tech": [
+        "FastAPI",
+        "face_recognition (dlib)",
+        "OpenCV",
+        "NumPy",
+        "SQLite + PostgreSQL",
+        "JWT",
+        "Flutter Web",
+        "Excel reports"
+      ],
+      "filters": [
+        "ai",
+        "web"
+      ],
+      "links": [],
+      "caseStudy": {
+        "problem": "Calling out names takes minutes every period, and proxy attendance is easy to get away with.",
+        "built": "A FastAPI backend with the face_recognition (dlib) library and a Flutter web front end. The teacher uploads class photos or a short video; every face is compared with each student's saved face encodings. A match is marked present only when it is close enough and clearly better than the second-closest student, otherwise it becomes \"check\" for the teacher to confirm, so look-alikes are not marked by mistake. For video, a student must be matched in at least two frames. Registration rejects small, dark, blurry or side-turned photos and warns about duplicate faces. Class lists import from PDF, Excel or CSV, and reports export to Excel with a below-75% shortage sheet.",
+        "result": "A working app with staff and admin roles. A built-in accuracy tracker compares the computer's decision with the teacher's final mark for every student, so the matching can be tuned on real classes."
+      },
+      "chat": {
+        "keywords": [
+          "attend",
+          "face",
+          "recognition",
+          "kare",
+          "class photo",
+          "proxy",
+          "dlib"
+        ],
+        "answer": "KARE Attendance takes class attendance from up to 8 photos or a short video using face recognition (dlib). Each student is marked present, absent or 'check' when the match is unsure, with names drawn on the faces. It checks registration photos for size, light, blur and head angle, imports class lists from PDF, Excel or CSV, supports OD, leave and late, and exports Excel reports with a below-75% shortage list. Built with FastAPI, OpenCV, SQLite/PostgreSQL, JWT logins and a Flutter web front end, plus an accuracy tracker against the teacher's final marks."
+      }
+    },
+    {
+      "id": "meenu-kutty",
+      "name": "Meenu Kutty",
+      "siteName": "Meenu Kutty Voice Assistant",
+      "icon": "🗣️",
+      "repo": "https://github.com/Vijayakannan10/Meenu-Kutty",
+      "short": "Voice assistant for Windows that understands Tamil, English and Tanglish",
+      "about": "A desktop voice assistant for Windows that understands Tamil, English and Tanglish. Say \"மீனுக்குட்டி\" and a full-screen window opens, listens, does the task on the laptop and answers by voice. It opens apps and websites, plays YouTube, reads Gmail, sends WhatsApp messages and calls (it always asks \"ஆமா/வேணாம்?\" first), turns a PDF into 5 points, asks viva questions, sets reminders and can read the screen. It can also be used from a phone on the same Wi-Fi. Runs on free AI APIs.",
+      "tech": [
+        "Python",
+        "Wake word",
+        "Speech-to-text",
+        "edge-tts",
+        "Groq / Gemini",
+        "Windows automation"
+      ],
+      "filters": [
+        "ai"
+      ],
+      "links": [
+        {
+          "label": "Source",
+          "url": "https://github.com/Vijayakannan10/Meenu-Kutty"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Doing small laptop jobs by hand (open a song, send a WhatsApp, read a PDF) breaks focus, and most assistants don't understand Tamil or Tanglish.",
+        "built": "A Python desktop app with a wake word, Google speech-to-text and Microsoft Edge voices. Tamil, English and Tanglish commands are understood by free AI models (Groq, Gemini and backups) and turned into actions: apps, websites, YouTube, Gmail, WhatsApp desktop or WhatsApp Web, PDF summaries, viva questions, reminders and screen reading. Any WhatsApp send, call, delete or shutdown waits for a spoken yes first.",
+        "result": "In daily personal use on my own Windows laptop, then cleaned up and shared on GitHub with a one-click setup.bat and a guided setup."
+      },
+      "chat": {
+        "keywords": [
+          "meenu",
+          "kutty",
+          "assistant",
+          "windows",
+          "jarvis",
+          "tanglish"
+        ],
+        "answer": "Meenu Kutty is a Windows voice assistant that understands Tamil, English and Tanglish. Call her name and she opens apps and sites, plays YouTube, reads Gmail, sends WhatsApp messages and calls after asking for a yes, summarises PDFs, asks viva questions and sets reminders. Built in Python with free AI APIs. Code: github.com/Vijayakannan10/Meenu-Kutty"
+      }
+    },
+    {
+      "id": "kalam-finder",
+      "name": "Kalam Finder",
+      "icon": "🚪",
+      "repo": "https://github.com/Vijayakannan10/kalam-faculty",
+      "demo": "https://github.com/Vijayakannan10/kalam-faculty/releases/latest",
+      "demoLabel": "download",
+      "short": "Two Android apps that show which faculty are in their cabin right now",
+      "about": "Two Android apps for the Abdul Kalam Block at college. The faculty app runs in the background and listens for ESP32 room beacons, so the cabin door shows Open when the teacher is inside and Closed when they leave. The student app shows live which faculty are in their cabin right now. APKs are built automatically with GitHub Actions.",
+      "tech": [
+        "Flutter",
+        "Dart",
+        "Firebase",
+        "ESP32 BLE beacons",
+        "GitHub Actions"
+      ],
+      "filters": [
+        "mobile"
+      ],
+      "links": [
+        {
+          "label": "Student APK",
+          "url": "https://github.com/Vijayakannan10/kalam-faculty/releases/latest/download/kalam-student.apk",
+          "main": true
+        },
+        {
+          "label": "Faculty APK",
+          "url": "https://github.com/Vijayakannan10/kalam-faculty/releases/latest/download/kalam-faculty.apk"
+        },
+        {
+          "label": "Source",
+          "url": "https://github.com/Vijayakannan10/kalam-faculty"
+        }
+      ],
+      "caseStudy": {
+        "problem": "Students walk to a faculty cabin and find it locked, with no way to know who is in.",
+        "built": "Two Flutter apps from one code base. The faculty phone listens for ESP32 BLE room beacons: a signal stronger than -65 dBm means inside (door Open), weaker than -80 dBm or no signal for 15 seconds means outside (door Closed). The room updates in Firebase and the student app shows it live.",
+        "result": "Both APKs build automatically with GitHub Actions and are downloadable from the latest release."
+      },
+      "chat": {
+        "keywords": [
+          "kalam",
+          "finder",
+          "faculty",
+          "cabin",
+          "beacon",
+          "esp32"
+        ],
+        "answer": "Kalam Finder is two Android apps for the Abdul Kalam Block. The faculty app detects ESP32 room beacons and marks the cabin door Open or Closed; the student app shows live which faculty are in. Built with Flutter and Firebase, APKs built by GitHub Actions. Code: github.com/Vijayakannan10/kalam-faculty"
+      }
+    },
+    {
+      "id": "herbalife",
+      "name": "Herbalife Account Management",
+      "client": true,
+      "short": "Stock, customer and order app with invoice scanning (client project)",
+      "about": "A website and Android app to manage stock, items, customers and orders. Scan a supplier invoice photo or PDF to fill stock per size and flavour, track what each customer bought, and export reports as PDF or Excel.",
+      "tech": [
+        "Flutter Web",
+        "Firebase",
+        "Cloud Firestore",
+        "PDF / Excel export",
+        "OCR"
+      ],
+      "filters": [
+        "web",
+        "mobile"
+      ],
+      "links": [],
+      "caseStudy": {
+        "problem": "Tracking wholesale stock, customers and orders by hand is slow and easy to get wrong.",
+        "built": "A Flutter website and Android app. It reads a supplier invoice from a photo or PDF to fill stock per size and flavour. Customer orders reduce stock and warn when stock is short, orders stay editable, and reports export to PDF and Excel. Login runs on Firebase.",
+        "result": "Working app, tested on a real Android phone."
+      },
+      "chat": {
+        "keywords": [
+          "herbalife",
+          "account",
+          "stock",
+          "invoice",
+          "customer",
+          "order"
+        ],
+        "answer": "The Herbalife Account Management System is a Flutter website and Android app. It tracks stock per size and flavour, scans supplier invoices from a photo or PDF, records customer orders that reduce stock, and exports PDF and Excel reports. It uses Firebase."
+      }
+    },
+    {
+      "id": "mct",
+      "name": "MCT Database",
+      "client": true,
+      "demo": "https://mct-database-35ee3.web.app",
+      "short": "Database web app for a coconut business (client project)",
+      "about": "A database app for a coconut business, built with Flutter for the web and hosted on Firebase.",
+      "tech": [
+        "Flutter Web",
+        "Firebase Hosting"
+      ],
+      "filters": [
+        "web",
+        "mobile"
+      ],
+      "links": [
+        {
+          "label": "Live app",
+          "url": "https://mct-database-35ee3.web.app",
+          "main": true
+        }
+      ],
+      "chat": {
+        "keywords": [
+          "mct",
+          "coconut",
+          "database"
+        ],
+        "answer": "MCT Database is a database app for a coconut business, built with Flutter for the web and hosted on Firebase: mct-database-35ee3.web.app"
+      }
+    }
+  ],
+  "more": [
+    {
+      "name": "SkillLink",
+      "about": "an AI-powered job platform that matches skilled local workers with employers in real time using geolocation, with secure payments, reviews, chat and multilingual support."
+    },
+    {
+      "name": "Gen AI Interactive Learning Games",
+      "about": "an educational game platform that uses generative AI to adapt to different subjects and themes."
+    },
+    {
+      "name": "GenAI notebooks",
+      "about": "embeddings, ChromaDB and a step-by-step RAG pipeline.",
+      "url": "https://github.com/Vijayakannan10/GenAi",
+      "linkLabel": "Notebooks",
+      "icon": "🧠",
+      "short": "Embeddings, ChromaDB and a step-by-step RAG pipeline",
+      "tech": [
+        "Python",
+        "ChromaDB",
+        "HuggingFace"
+      ]
+    },
+    {
+      "name": "Handwritten Digit Recognition",
+      "about": "a CNN trained on MNIST with TensorFlow/Keras that classifies handwritten digits from images."
+    }
+  ],
+  "skills": [
+    {
+      "group": "Web",
+      "items": [
+        "JavaScript",
+        "Angular (certified)",
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "HTML / CSS"
+      ]
+    },
+    {
+      "group": "Mobile",
+      "items": [
+        "Flutter",
+        "Dart",
+        "Firebase Auth",
+        "Cloud Firestore",
+        "Google ML Kit OCR"
+      ]
+    },
+    {
+      "group": "AI / ML",
+      "items": [
+        "TensorFlow / Keras",
+        "PyTorch",
+        "OpenCV",
+        "scikit-learn",
+        "NumPy & Pandas",
+        "ONNX",
+        "OCR",
+        "Face recognition (dlib)",
+        "Gemini API",
+        "Speech & voice AI",
+        "RAG (ChromaDB)"
+      ]
+    },
+    {
+      "group": "Backend & Data",
+      "items": [
+        "C",
+        "Python",
+        "Java (beginner)",
+        "FastAPI",
+        "Flask",
+        "MySQL",
+        "PostgreSQL",
+        "SQLite",
+        "WebSocket",
+        "JWT",
+        "Vonage Voice API"
+      ]
+    },
+    {
+      "group": "Deploy & Tools",
+      "items": [
+        "Docker",
+        "Render",
+        "Neon Postgres",
+        "Cron scheduling",
+        "Git & GitHub",
+        "Google Colab",
+        "VS Code"
+      ]
+    },
+    {
+      "group": "AI tools",
+      "items": [
+        "Claude Code",
+        "Gemini",
+        "Google Flow / Veo",
+        "HeyGen",
+        "Whisper"
+      ],
+      "only": "resume"
+    }
+  ],
+  "experience": [
+    {
+      "title": "Web Development",
+      "org": "Tarcin Robotics LLP",
+      "kind": "company",
+      "dates": "May - Jun 2025",
+      "mode": "on site",
+      "about": "Built responsive web pages with HTML, CSS and JavaScript, then tested and debugged them for performance.",
+      "resume": "Built responsive web pages with HTML, CSS and JavaScript, then tested and debugged them."
+    },
+    {
+      "title": "MERN Stack Training",
+      "org": "Error Make Clever",
+      "kind": "training",
+      "dates": "Jul - Oct 2024",
+      "mode": "online",
+      "about": "Built full-stack apps with MongoDB, Express, React and Node.js, created REST APIs and connected the React front end to the back end. Built an AI-powered resume screening and ranking system.",
+      "resume": "Built full-stack apps with MongoDB, Express, React, Node.js and REST APIs, and an AI resume screening and ranking system."
+    }
+  ],
+  "clients": [
+    {
+      "name": "MCT (coconut business)",
+      "project": "mct"
+    },
+    {
+      "name": "Herbalife products business",
+      "project": "herbalife"
+    }
+  ],
+  "achievements": [
+    {
+      "icon": "🥇",
+      "title": "1st prize, PIXCRACK",
+      "detail": "Neuraverse'26 national symposium, Sethu Institute of Technology (March 2026)"
+    },
+    {
+      "icon": "🥉",
+      "title": "3rd prize, Sell the Future",
+      "detail": "same symposium"
+    },
+    {
+      "icon": "⚡",
+      "title": "EDUHACK 2026",
+      "detail": "24-hour hackathon, participant"
+    },
+    {
+      "icon": "📜",
+      "title": "Angular certification",
+      "detail": "Infosys Springboard"
+    },
+    {
+      "icon": "📘",
+      "title": "94% in NPTEL Geography",
+      "detail": ""
+    }
+  ]
+}
