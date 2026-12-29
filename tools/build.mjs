@@ -219,9 +219,12 @@ function buildResume(htmlFile, pdfFile, priv) {
 }
 
 validate();
-buildSite();
+// The page and its resume.pdf are now built by hand (the scroll film). A page without DATA markers is left alone.
+const handBuilt = !fs.readFileSync(path.join(site, 'index.html'), 'utf8').includes('DATA:');
+if (handBuilt) console.log('skipped  site and resume.pdf (hand-built)');
+else buildSite();
 buildReadme();
-buildResume(path.join(site, 'tools', 'resume.html'), path.join(site, 'resume.pdf'), null);
+if (!handBuilt) buildResume(path.join(site, 'tools', 'resume.html'), path.join(site, 'resume.pdf'), null);
 // Private copy with phone and email: only on Vijay's PC, in the Resume folder that is not in any repo.
 const privFile = path.resolve(site, '..', '..', 'Resume', 'private.json');
 if (!process.env.CI && fs.existsSync(privFile)) {
